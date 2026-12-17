@@ -1,0 +1,60 @@
+# 放到 repo 的 .github/workflows/supabase-keepalive.yml
+# 每 3 天呼叫一次清曆 Supabase 的 ping()，避免免費方案閒置 7 天被暫停。
+#
+# 需要的 GitHub Secrets（Settings → Secrets and variables → Actions）：
+#   CLEARDAY_SUPABASE_URL       例：https://xxxxxxxx.supabase.co
+#   CLEARDAY_SUPABASE_ANON_KEY  專案的 anon / publishable key
+#
+# 注意：GitHub 會在 repo 60 天沒有任何 commit 時自動停用排程 workflow。
+# 下面最後一步會在超過 50 天沒 commit 時推一個空 commit 來避免。
+
+name: Supabase keep-alive
+
+on:
+  schedule:
+    - cron: "17 1 */3 * *"   # UTC 01:17 = 台北 09:17，每 3 天
+  workflow_dispatch: {}        # 可手動觸發測試
+
+permissions:
+  contents: write
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Call ping() RPC
+        env:
+          SB_URL: ${{ secrets.CLEARDAY_SUPABASE_URL }}
+          SB_KEY: ${{ secrets.CLEARDAY_SUPABASE_ANON_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${SB_URL:-}" ] || [ -z "${SB_KEY:-}" ]; then
+            echo "尚未設定 CLEARDAY_SUPABASE_URL / CLEARDAY_SUPABASE_ANON_KEY，略過。"
+            exit 0
+          fi
+          for i in 1 2 3; do
+            code=$(curl -s -o resp.json -w "%{http_code}" \
+              -X POST "$SB_URL/rest/v1/rpc/ping" \
+              -H "apikey: $SB_KEY" \
+              -H "Authorization: Bearer $SB_KEY" \
+              -H "Content-Type: application/json" \
+              -d '{}') || code=000
+            echo "attempt $i → HTTP $code: $(cat resp.json 2>/dev/null || true)"
+            [ "$code" = "200" ] && exit 0
+            sleep 20
+          done
+          echo "::error::Supabase ping failed（專案可能已被暫停，請到 Dashboard 手動 Restore）"
+          exit 1
+
+      - name: Keep workflow alive (avoid 60-day auto-disable)
+        uses: actions/checkout@v4
+      - run: |
+          last=$(git log -1 --format=%ct)
+          now=$(date +%s)
+          if [ $(( (now - last) / 86400 )) -ge 50 ]; then
+            git config user.name  "keepalive-bot"
+            git config user.email "keepalive-bot@users.noreply.github.com"
+            git commit --allow-empty -m "chore: keep scheduled workflow alive"
+            git push
+          fi

@@ -1,0 +1,27 @@
+# Flutter / Dart
+.dart_tool/
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+*.iml
+.idea/
+.vscode/*
+!.vscode/launch.json.example
+
+# 平台資料夾產物
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Generated.xcconfig
+android/.gradle/
+android/local.properties
+*.jks
+*.keystore
+key.properties
+
+# Supabase 本機
+supabase/.branches/
+supabase/.temp/
+.env
+.env.*
+dart_defines.json
