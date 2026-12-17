@@ -19,11 +19,13 @@ class _SignInPageState extends State<SignInPage> {
   final _password = TextEditingController();
   bool _busy = false;
   String? _error;
+  String? _notice;
 
   Future<void> _run(Future<void> Function() action) async {
     setState(() {
       _busy = true;
       _error = null;
+      _notice = null;
     });
     try {
       await action();
@@ -60,6 +62,10 @@ class _SignInPageState extends State<SignInPage> {
               autofillHints: const [AutofillHints.password],
               decoration: InputDecoration(labelText: l.passwordHint),
             ),
+            if (_notice != null) ...[
+              const SizedBox(height: 12),
+              Text(_notice!, style: t.bodySmall?.copyWith(color: Washi.aizome)),
+            ],
             if (_error != null) ...[
               const SizedBox(height: 12),
               Text(_error!, style: t.bodySmall?.copyWith(color: Washi.shu)),
@@ -78,10 +84,14 @@ class _SignInPageState extends State<SignInPage> {
             TextButton(
               onPressed: _busy
                   ? null
-                  : () => _run(() => supa.auth.signUp(
-                        email: _email.text.trim(),
-                        password: _password.text,
-                      )),
+                  : () => _run(() async {
+                        final email = _email.text.trim();
+                        final res = await supa.auth.signUp(email: email, password: _password.text);
+                        // 專案開著 Confirm email 時不會有 session，要提示去收信
+                        if (res.session == null && mounted) {
+                          setState(() => _notice = l.checkEmail(email));
+                        }
+                      }),
               child: Text(l.signUpPrompt),
             ),
           ],
