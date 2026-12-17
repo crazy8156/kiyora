@@ -16,41 +16,28 @@ Flutter + Supabase，iOS / Android / 網頁共用一份程式碼。V1 先上架�
 | 重複行程展開、行程詳情 / 編輯、衝突處理 | ⏳ 下一步 |
 | 成員、邀請連結、推播 | ⏳ |
 
-## 第一次在 Windows 上跑
+## 開發環境
 
-需要：Git、VS Code + Flutter 擴充套件、Android Studio（SDK + 模擬器）、Docker Desktop（WSL2）、Supabase CLI。
+Windows 與 Mac 輪流開發，兩邊都連**同一個雲端 Supabase 專案**（`kiyora`，東京區，ref `jwtdcsebthcojwclmatr`），所以測試資料兩邊共用，不需要 Docker。
+
+### 第一次在 Windows 上跑
+
+需要：Git、Flutter（加進 PATH）、Android Studio（SDK + 模擬器）。
 
 ```powershell
-# Supabase CLI（用 Scoop 安裝）
-scoop bucket add supabase https://github.com/supabase/scoop-bucket.git
-scoop install supabase
-
 git clone https://github.com/crazy8156/kiyora.git
 cd kiyora
 
-# 產生平台資料夾（Windows 先做 Android 與網頁；iOS 回 Mac 再加）
+# 產生平台資料夾（Windows 做 Android 與網頁；iOS 回 Mac 再加），產生後 commit
 flutter create --org app.kiyora --platforms android,web .
 
-# 本機 Supabase：init 只會補上 config.toml，不會動 migrations
-supabase init
-supabase start          # 第一次會下載映像檔，要等一陣子
-supabase db reset       # 套用 supabase/migrations 底下全部 migration
-
-# 連線設定
+# 連線設定：複製後填入 publishable key
 copy dart_defines.example.json dart_defines.json
-# 編輯 dart_defines.json，貼上 supabase start 印出的 anon key
 
 flutter pub get
-flutter run --dart-define-from-file=dart_defines.json
+flutter run --dart-define-from-file=dart_defines.json            # Android 模擬器或實機
+flutter run -d chrome --dart-define-from-file=dart_defines.json  # 網頁版
 ```
-
-連線網址：
-
-| 跑在哪裡 | SUPABASE_URL |
-| --- | --- |
-| Android 模擬器 | `http://10.0.2.2:54321` |
-| Chrome（`flutter run -d chrome`） | `http://127.0.0.1:54321` |
-| Android 實機（同一個網路） | `http://<電腦的區網 IP>:54321` |
 
 ## 回到 Mac
 
@@ -58,7 +45,8 @@ flutter run --dart-define-from-file=dart_defines.json
 git pull
 flutter create --org app.kiyora --platforms ios .
 cd ios && pod install && cd ..
-flutter run --dart-define-from-file=dart_defines.json   # iOS 模擬器用 http://127.0.0.1:54321
+copy 或 cp dart_defines.example.json dart_defines.json   # 第一次才需要
+flutter run --dart-define-from-file=dart_defines.json
 ```
 
 ## 多語系
@@ -72,7 +60,14 @@ flutter run --dart-define-from-file=dart_defines.json   # iOS 模擬器用 http:
 - `supabase/migrations/20261217000000_base.sql`：原本在 PGlite 測過的 clearday_schema.sql
 - `supabase/migrations/20261217000100_v1_additions.sql`：用量上限、ping()、節日包欄位、付費內容表
 
-改 schema 一律新增 migration 檔，不直接在 Studio 改，這樣 Windows、Mac、雲端三邊才會一致。
+改 schema 一律新增 migration 檔，不直接在 Studio 改。套用到雲端：
+
+```bash
+supabase link --project-ref jwtdcsebthcojwclmatr   # 第一次，會要資料庫密碼
+supabase db push
+```
+
+本機 Supabase（`supabase start`，需要 Docker）之後要做破壞性測試時再用。
 
 ## keep-alive
 
