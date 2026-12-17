@@ -100,7 +100,7 @@ class CalendarRepository {
     final rows = await supa
         .from('holidays')
         .select('date, name, is_holiday')
-        .eq('pack', 'tw')
+        .eq('pack', 'TW')
         .gte('date', from)
         .lt('date', to);
     return rows

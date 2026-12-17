@@ -38,8 +38,9 @@ security definer
 set search_path = public
 as $$ select value from public.app_limits where key = p_key $$;
 
--- 3. 節日包：V1 只有台灣（tw）；日本歲時記、二十四節氣之後做成付費
-alter table public.holidays add column if not exists pack text not null default 'tw';
+-- 3. 節日包：用 ISO 3166 國碼（TW、JP、US…）或內容代碼（JP_SEASONS、SOLAR_TERMS）。
+--    免費：使用者所在國家的假日；其他節日包之後做成付費。V1 只有 TW。
+alter table public.holidays add column if not exists pack text not null default 'TW';
 create index if not exists holidays_pack_date_idx on public.holidays (pack, date);
 
 -- 4. 付費內容（V1.5 才會寫入，先把表建好）

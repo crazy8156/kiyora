@@ -2,8 +2,8 @@
 # 每 3 天呼叫一次清曆 Supabase 的 ping()，避免免費方案閒置 7 天被暫停。
 #
 # 需要的 GitHub Secrets（Settings → Secrets and variables → Actions）：
-#   WHITEDAY_SUPABASE_URL       例：https://xxxxxxxx.supabase.co
-#   WHITEDAY_SUPABASE_ANON_KEY  專案的 anon / publishable key
+#   KIYORA_SUPABASE_URL       例：https://xxxxxxxx.supabase.co
+#   KIYORA_SUPABASE_ANON_KEY  專案的 anon / publishable key
 #
 # 注意：GitHub 會在 repo 60 天沒有任何 commit 時自動停用排程 workflow。
 # 下面最後一步會在超過 50 天沒 commit 時推一個空 commit 來避免。
@@ -25,12 +25,12 @@ jobs:
     steps:
       - name: Call ping() RPC
         env:
-          SB_URL: ${{ secrets.WHITEDAY_SUPABASE_URL }}
-          SB_KEY: ${{ secrets.WHITEDAY_SUPABASE_ANON_KEY }}
+          SB_URL: ${{ secrets.KIYORA_SUPABASE_URL }}
+          SB_KEY: ${{ secrets.KIYORA_SUPABASE_ANON_KEY }}
         run: |
           set -euo pipefail
           if [ -z "${SB_URL:-}" ] || [ -z "${SB_KEY:-}" ]; then
-            echo "尚未設定 WHITEDAY_SUPABASE_URL / WHITEDAY_SUPABASE_ANON_KEY，略過。"
+            echo "尚未設定 KIYORA_SUPABASE_URL / KIYORA_SUPABASE_ANON_KEY，略過。"
             exit 0
           fi
           for i in 1 2 3; do

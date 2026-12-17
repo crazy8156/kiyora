@@ -1,6 +1,7 @@
-# 清曆 whiteday
+# 清曆 Kiyora
 
-家人朋友共用的簡約行事曆。Flutter + Supabase，iOS / Android / 網頁共用一份程式碼。
+家人朋友共用的簡約行事曆。台灣顯示「清曆」，其他地區顯示「Kiyora」（日文「清らか」：清澈、純淨）。
+Flutter + Supabase，iOS / Android / 網頁共用一份程式碼。V1 先上架台灣，架構預留國際化。
 
 - 規格：Claude Doc「清曆 V1 後端規格」
 - 畫面：Claude Design「清曆 V1 簡約畫面」（和紙風）
@@ -24,11 +25,11 @@
 scoop bucket add supabase https://github.com/supabase/scoop-bucket.git
 scoop install supabase
 
-git clone https://github.com/crazy8156/whiteday.git
-cd whiteday
+git clone https://github.com/crazy8156/kiyora.git
+cd kiyora
 
 # 產生平台資料夾（Windows 先做 Android 與網頁；iOS 回 Mac 再加）
-flutter create --org tw.whiteday --platforms android,web .
+flutter create --org app.kiyora --platforms android,web .
 
 # 本機 Supabase：init 只會補上 config.toml，不會動 migrations
 supabase init
@@ -55,10 +56,16 @@ flutter run --dart-define-from-file=dart_defines.json
 
 ```bash
 git pull
-flutter create --org tw.whiteday --platforms ios .
+flutter create --org app.kiyora --platforms ios .
 cd ios && pod install && cd ..
 flutter run --dart-define-from-file=dart_defines.json   # iOS 模擬器用 http://127.0.0.1:54321
 ```
+
+## 多語系
+
+畫面文字一律放 `lib/l10n/app_zh.arb`，不要寫死在 Dart 裡。`flutter pub get` 或 `flutter run` 時會自動產生 `lib/l10n/app_localizations.dart`。之後加英文、日文只要新增 `app_en.arb`、`app_ja.arb`。
+
+假日用 ISO 國碼區分（`holidays.pack = 'TW'`），之後加其他國家只是多一組資料。
 
 ## 資料庫
 
@@ -69,4 +76,4 @@ flutter run --dart-define-from-file=dart_defines.json   # iOS 模擬器用 http:
 
 ## keep-alive
 
-`.github/workflows/supabase-keepalive.yml` 每 3 天呼叫一次雲端專案的 `ping()`，避免免費方案閒置 7 天被暫停。上雲端後在 repo 的 Secrets 設定 `WHITEDAY_SUPABASE_URL` 與 `WHITEDAY_SUPABASE_ANON_KEY` 才會生效。
+`.github/workflows/supabase-keepalive.yml` 每 3 天呼叫一次雲端專案的 `ping()`，避免免費方案閒置 7 天被暫停。上雲端後在 repo 的 Secrets 設定 `KIYORA_SUPABASE_URL` 與 `KIYORA_SUPABASE_ANON_KEY` 才會生效。

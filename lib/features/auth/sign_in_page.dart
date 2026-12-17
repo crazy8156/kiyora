@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/supabase.dart';
+import '../../l10n/app_localizations.dart';
 import '../../theme/washi_theme.dart';
 
 /// V1 開發用：Email + 密碼。Apple／Google 登入等上架前再接。
@@ -36,27 +37,28 @@ class _SignInPageState extends State<SignInPage> {
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
+    final l = AppLocalizations.of(context);
     return Scaffold(
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(24, 80, 24, 24),
           children: [
-            Text('清曆', style: t.headlineMedium?.copyWith(fontSize: 36)),
+            Text(l.appTitle, style: t.headlineMedium?.copyWith(fontSize: 36)),
             const SizedBox(height: 8),
-            Text('家人朋友共用的行事曆', style: t.bodyMedium?.copyWith(color: Washi.inkMuted)),
+            Text(l.tagline, style: t.bodyMedium?.copyWith(color: Washi.inkMuted)),
             const SizedBox(height: 40),
             TextField(
               controller: _email,
               keyboardType: TextInputType.emailAddress,
               autofillHints: const [AutofillHints.email],
-              decoration: const InputDecoration(labelText: 'Email'),
+              decoration: InputDecoration(labelText: l.email),
             ),
             const SizedBox(height: 12),
             TextField(
               controller: _password,
               obscureText: true,
               autofillHints: const [AutofillHints.password],
-              decoration: const InputDecoration(labelText: '密碼（至少 6 碼）'),
+              decoration: InputDecoration(labelText: l.passwordHint),
             ),
             if (_error != null) ...[
               const SizedBox(height: 12),
@@ -70,7 +72,7 @@ class _SignInPageState extends State<SignInPage> {
                         email: _email.text.trim(),
                         password: _password.text,
                       )),
-              child: const Text('登入'),
+              child: Text(l.signIn),
             ),
             const SizedBox(height: 8),
             TextButton(
@@ -80,7 +82,7 @@ class _SignInPageState extends State<SignInPage> {
                         email: _email.text.trim(),
                         password: _password.text,
                       )),
-              child: const Text('沒有帳號？註冊'),
+              child: Text(l.signUpPrompt),
             ),
           ],
         ),

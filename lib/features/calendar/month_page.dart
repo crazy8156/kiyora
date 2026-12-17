@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../../core/supabase.dart';
+import '../../l10n/app_localizations.dart';
 import '../../theme/washi_theme.dart';
 import 'calendar_repository.dart';
 
@@ -33,6 +34,8 @@ class MonthPage extends ConsumerWidget {
     final calendars = ref.watch(calendarsProvider);
     final current = ref.watch(currentCalendarProvider) ?? calendars.valueOrNull?.firstOrNull;
     final t = Theme.of(context).textTheme;
+    final l = AppLocalizations.of(context);
+    final locale = Localizations.localeOf(context).toString();
 
     return Scaffold(
       body: SafeArea(
@@ -47,28 +50,28 @@ class MonthPage extends ConsumerWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         _CalendarSwitcher(current: current, calendars: calendars.valueOrNull ?? []),
-                        Text(DateFormat('y 年 M 月', 'zh_TW').format(month), style: t.headlineMedium),
+                        Text(DateFormat.yMMMM(locale).format(month), style: t.headlineMedium),
                       ],
                     ),
                   ),
                   IconButton(
-                    tooltip: '上個月',
+                    tooltip: l.prevMonth,
                     icon: const Icon(Icons.chevron_left),
                     onPressed: () => ref.read(monthProvider.notifier).state =
                         DateTime(month.year, month.month - 1),
                   ),
                   IconButton(
-                    tooltip: '下個月',
+                    tooltip: l.nextMonth,
                     icon: const Icon(Icons.chevron_right),
                     onPressed: () => ref.read(monthProvider.notifier).state =
                         DateTime(month.year, month.month + 1),
                   ),
                   PopupMenuButton<String>(
-                    tooltip: '更多',
+                    tooltip: l.more,
                     onSelected: (v) {
                       if (v == 'out') supa.auth.signOut();
                     },
-                    itemBuilder: (_) => const [PopupMenuItem(value: 'out', child: Text('登出'))],
+                    itemBuilder: (_) => [PopupMenuItem(value: 'out', child: Text(l.signOut))],
                   ),
                 ],
               ),
@@ -83,7 +86,7 @@ class MonthPage extends ConsumerWidget {
       floatingActionButton: current == null
           ? null
           : FloatingActionButton(
-              tooltip: '新增行程',
+              tooltip: l.addEvent,
               onPressed: () => _quickAdd(context, ref, current),
               child: const Icon(Icons.add),
             ),
@@ -92,15 +95,17 @@ class MonthPage extends ConsumerWidget {
 
   Future<void> _quickAdd(BuildContext context, WidgetRef ref, CalendarBook cal) async {
     final day = ref.read(selectedDayProvider);
+    final l = AppLocalizations.of(context);
+    final locale = Localizations.localeOf(context).toString();
     final title = TextEditingController();
     final ok = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: Text('${DateFormat('M 月 d 日', 'zh_TW').format(day)} 新增行程'),
-        content: TextField(controller: title, autofocus: true, decoration: const InputDecoration(labelText: '標題')),
+        title: Text(l.addEventOn(DateFormat.MMMd(locale).format(day))),
+        content: TextField(controller: title, autofocus: true, decoration: InputDecoration(labelText: l.eventTitle)),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('取消')),
-          FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('儲存')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(l.cancel)),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(l.save)),
         ],
       ),
     );
@@ -124,7 +129,7 @@ class _CalendarSwitcher extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return PopupMenuButton<CalendarBook>(
-      tooltip: '切換日曆本',
+      tooltip: AppLocalizations.of(context).switchCalendar,
       onSelected: (c) => ref.read(currentCalendarProvider.notifier).state = c,
       itemBuilder: (_) => [for (final c in calendars) PopupMenuItem(value: c, child: Text(c.name))],
       child: Row(
@@ -136,7 +141,7 @@ class _CalendarSwitcher extends ConsumerWidget {
             decoration: const BoxDecoration(color: Washi.aizome, shape: BoxShape.circle),
           ),
           const SizedBox(width: 6),
-          Text(current?.name ?? '載入中…', style: const TextStyle(fontSize: 13, color: Washi.inkMuted)),
+          Text(current?.name ?? AppLocalizations.of(context).loading, style: const TextStyle(fontSize: 13, color: Washi.inkMuted)),
           const Icon(Icons.expand_more, size: 16, color: Washi.inkMuted),
         ],
       ),
@@ -149,7 +154,9 @@ class _WeekdayHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const names = ['日', '一', '二', '三', '四', '五', '六'];
+    final locale = Localizations.localeOf(context).toString();
+    // 2023-01-01 是週日；用 EEEEE（最短）取得在地化的星期名稱。
+    final names = [for (var i = 0; i < 7; i++) DateFormat('EEEEE', locale).format(DateTime(2023, 1, 1 + i))];
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
       child: Row(
@@ -309,11 +316,13 @@ class _DayList extends ConsumerWidget {
     final day = ref.watch(selectedDayProvider);
     final events = ref.watch(eventsProvider);
     final t = Theme.of(context).textTheme;
-    final time = DateFormat('HH:mm');
+    final l = AppLocalizations.of(context);
+    final locale = Localizations.localeOf(context).toString();
+    final time = DateFormat.Hm(locale);
 
     return events.when(
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (e, _) => Center(child: Text('讀取失敗：$e', style: const TextStyle(color: Washi.shu))),
+      error: (e, _) => Center(child: Text(l.loadFailed('$e'), style: const TextStyle(color: Washi.shu))),
       data: (all) {
         final list = all.where((e) => DateUtils.isSameDay(e.day, day)).toList()
           ..sort((a, b) => (a.start ?? a.day).compareTo(b.start ?? b.day));
@@ -322,15 +331,15 @@ class _DayList extends ConsumerWidget {
           children: [
             Row(
               children: [
-                Expanded(child: Text(DateFormat('M 月 d 日 EEEE', 'zh_TW').format(day), style: t.titleMedium)),
-                Text('${list.length} 個行程', style: const TextStyle(fontSize: 12, color: Washi.inkMuted)),
+                Expanded(child: Text(DateFormat.MMMEd(locale).format(day), style: t.titleMedium)),
+                Text(l.eventCount(list.length), style: const TextStyle(fontSize: 12, color: Washi.inkMuted)),
               ],
             ),
             const SizedBox(height: 8),
             if (list.isEmpty)
-              const Padding(
-                padding: EdgeInsets.symmetric(vertical: 24),
-                child: Text('這天沒有行程', style: TextStyle(color: Washi.inkMuted)),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 24),
+                child: Text(l.noEvents, style: const TextStyle(color: Washi.inkMuted)),
               ),
             for (final e in list)
               Container(
@@ -341,7 +350,7 @@ class _DayList extends ConsumerWidget {
                     SizedBox(
                       width: 48,
                       child: Text(
-                        e.allDay ? '全天' : '${time.format(e.start!)}\n${e.end == null ? '' : time.format(e.end!)}',
+                        e.allDay ? l.allDay : '${time.format(e.start!)}\n${e.end == null ? '' : time.format(e.end!)}',
                         style: const TextStyle(fontSize: 12, height: 1.35, color: Washi.inkMuted, fontFamily: 'monospace'),
                       ),
                     ),
