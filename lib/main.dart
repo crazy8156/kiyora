@@ -11,11 +11,11 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initializeDateFormatting('zh_TW');
   await initSupabase();
-  runApp(const ProviderScope(child: CleardayApp()));
+  runApp(const ProviderScope(child: WhitedayApp()));
 }
 
-class CleardayApp extends ConsumerWidget {
-  const CleardayApp({super.key});
+class WhitedayApp extends ConsumerWidget {
+  const WhitedayApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

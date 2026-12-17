@@ -1,4 +1,4 @@
-# 清曆 clearday
+# 清曆 whiteday
 
 家人朋友共用的簡約行事曆。Flutter + Supabase，iOS / Android / 網頁共用一份程式碼。
 
@@ -24,11 +24,11 @@
 scoop bucket add supabase https://github.com/supabase/scoop-bucket.git
 scoop install supabase
 
-git clone https://github.com/crazy8156/clearday.git
-cd clearday
+git clone https://github.com/crazy8156/whiteday.git
+cd whiteday
 
 # 產生平台資料夾（Windows 先做 Android 與網頁；iOS 回 Mac 再加）
-flutter create --org tw.clearday --platforms android,web .
+flutter create --org tw.whiteday --platforms android,web .
 
 # 本機 Supabase：init 只會補上 config.toml，不會動 migrations
 supabase init
@@ -55,7 +55,7 @@ flutter run --dart-define-from-file=dart_defines.json
 
 ```bash
 git pull
-flutter create --org tw.clearday --platforms ios .
+flutter create --org tw.whiteday --platforms ios .
 cd ios && pod install && cd ..
 flutter run --dart-define-from-file=dart_defines.json   # iOS 模擬器用 http://127.0.0.1:54321
 ```
@@ -69,4 +69,4 @@ flutter run --dart-define-from-file=dart_defines.json   # iOS 模擬器用 http:
 
 ## keep-alive
 
-`.github/workflows/supabase-keepalive.yml` 每 3 天呼叫一次雲端專案的 `ping()`，避免免費方案閒置 7 天被暫停。上雲端後在 repo 的 Secrets 設定 `CLEARDAY_SUPABASE_URL` 與 `CLEARDAY_SUPABASE_ANON_KEY` 才會生效。
+`.github/workflows/supabase-keepalive.yml` 每 3 天呼叫一次雲端專案的 `ping()`，避免免費方案閒置 7 天被暫停。上雲端後在 repo 的 Secrets 設定 `WHITEDAY_SUPABASE_URL` 與 `WHITEDAY_SUPABASE_ANON_KEY` 才會生效。
