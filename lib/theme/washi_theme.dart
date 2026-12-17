@@ -18,7 +18,12 @@ abstract final class Washi {
     (Color(0xFF2E4A6B), Color(0xFFE3EAF3)), // 靛
     (Color(0xFF93412A), Color(0xFFF6E4DC)), // 柿
     (Color(0xFF4C653F), Color(0xFFE4EEDC)), // 抹茶
+    (Color(0xFF5B4B7A), Color(0xFFECE6F3)), // 藤
+    (Color(0xFF7A5A1E), Color(0xFFF3EAD3)), // 黃土
+    (Color(0xFF4A4F55), Color(0xFFE8E8E6)), // 鼠
   ];
+
+  static const mono = TextStyle(fontFamily: 'monospace', fontFeatures: [FontFeature.tabularFigures()]);
 }
 
 abstract final class WashiTheme {

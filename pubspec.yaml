@@ -16,6 +16,7 @@ dependencies:
   go_router: ^14.6.0
   intl: any # 版本由 flutter_localizations 鎖定，跟著 SDK 走
   google_fonts: ^6.2.1
+  qr_flutter: ^4.1.0
 
 dev_dependencies:
   flutter_test:

@@ -49,5 +49,278 @@
         "type": "String"
       }
     }
-  }
+  },
+  "today": "今天",
+  "edit": "編輯",
+  "delete": "刪除",
+  "deleted": "已刪除",
+  "remove": "移出",
+  "rename": "改名",
+  "create": "建立",
+  "leave": "退出",
+  "join": "加入",
+  "paste": "貼上",
+  "revoke": "停用",
+  "discard": "放棄",
+  "someone": "其他成員",
+  "calendarBook": "日曆本",
+  "newCalendar": "新增日曆本",
+  "newCalendarHint": "例如：家庭、旅行、社團",
+  "calendarLimitReached": "已達日曆本數量上限（10 本）",
+  "membersMenu": "成員與邀請",
+  "joinMenu": "用邀請碼加入",
+  "holidays": "節日",
+  "newEvent": "新增行程",
+  "editEvent": "編輯行程",
+  "editThisOccurrence": "只改這一次",
+  "titleHint": "行程標題",
+  "titleRequired": "請輸入標題",
+  "start": "開始",
+  "end": "結束",
+  "location": "地點",
+  "locationHint": "新增地點",
+  "notes": "備註",
+  "notesHint": "新增備註",
+  "repeat": "重複",
+  "repeatNone": "不重複",
+  "repeatDaily": "每天",
+  "repeatWeekly": "每週",
+  "repeatMonthly": "每月",
+  "repeatYearly": "每年",
+  "onlyThisHint": "只改這一次：可以改標題與時間，其他次不受影響。",
+  "editScopeTitle": "要修改哪些行程？",
+  "scopeThisOnly": "只有這一次",
+  "scopeAll": "所有重複的行程",
+  "deleteScopeTitle": "要刪除哪些行程？",
+  "deleteOnlyThis": "只刪這一次",
+  "deleteAll": "刪除所有重複的行程",
+  "deleteEventTitle": "刪除行程？",
+  "deleteEventMessage": "「{title}」會從這本日曆刪除，所有成員都看不到。",
+  "@deleteEventMessage": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteConflictTitle": "{name} 剛修改過這個行程",
+  "@deleteConflictTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteConflictMessage": "你看到的可能不是最新內容。仍要刪除嗎？",
+  "deleteAnyway": "仍要刪除",
+  "eventGone": "這個行程已被刪除",
+  "createdBy": "{name} 建立 · {date}",
+  "@createdBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "lastEditedBy": "{name} 最後修改 · {time}",
+  "@lastEditedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "deletedWhileEditingTitle": "這個行程已被刪除",
+  "deletedWhileEditingMessage": "你編輯的時候，有人把它刪掉了。要復原並套用你的修改嗎？",
+  "restoreAndApply": "復原並套用",
+  "conflictTitle": "這筆行程剛被修改過",
+  "conflictMessage": "{name} 在{ago}改了這筆行程。下面 {count} 個欄位跟你的修改不同，請選一個版本。",
+  "@conflictMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "ago": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "conflictMine": "我的",
+  "conflictTheirs": "{name}的",
+  "@conflictTheirs": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "conflictAutoMerged": "其他沒有衝突的欄位會自動合併。",
+  "useMine": "用我的",
+  "useTheirs": "用{name}的",
+  "@useTheirs": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "justNow": "剛剛",
+  "minutesAgo": "{n} 分鐘前",
+  "@minutesAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "mergedToast": "已和其他成員的修改合併",
+  "saveFailed": "儲存失敗：{error}",
+  "@saveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "memberCount": "{count} 位成員 · 上限 {max} 位",
+  "@memberCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "meSuffix": "{name}（我）",
+  "@meSuffix": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "joinedOn": "{date} 加入",
+  "@joinedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "roleOwner": "擁有者",
+  "roleEditor": "可編輯",
+  "roleViewer": "僅檢視",
+  "changeRole": "變更權限",
+  "inviteMembers": "邀請成員",
+  "removeMemberTitle": "把 {name} 移出這本日曆？",
+  "@removeMemberTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "removeMemberMessage": "對方會立刻看不到這本日曆，之後可以再邀請回來。",
+  "privateCalendarHint": "這是你的私人日曆，只有你看得到。想和家人朋友共用，請從日曆本選單「新增日曆本」。",
+  "ownerLeaveHint": "擁有者退出時，日曆本會轉交給你指定的成員；沒有指定，就交給加入最久的可編輯成員，再來是僅檢視成員。",
+  "leaveCalendar": "退出這本日曆",
+  "leaveCalendarTitle": "退出「{name}」？",
+  "@leaveCalendarTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "leaveMessage": "退出後就看不到這本日曆，要再加入需要新的邀請。",
+  "leaveLastMemberMessage": "你是唯一的成員，退出後這本日曆會被刪除。",
+  "pickSuccessorTitle": "要把日曆本交給誰？",
+  "pickSuccessorAuto": "自動決定（加入最久的成員）",
+  "inviteTitle": "邀請加入「{name}」",
+  "@inviteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteSubtitle": "對方安裝清曆並登入後，掃描 QR Code 或在「用邀請碼加入」貼上邀請碼。",
+  "inviteRoleLabel": "加入後的權限",
+  "inviteMeta": "7 天內有效 · 還可加入 {remaining} 人 · {date} 到期",
+  "@inviteMeta": {
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteLimitReached": "有效的邀請連結已達上限，請先停用舊的連結。",
+  "copyCode": "複製邀請碼",
+  "copyLink": "複製邀請訊息",
+  "copied": "已複製",
+  "inviteShareText": "邀請你加入清曆的「{name}」日曆。打開清曆 → 用邀請碼加入，貼上：{token}",
+  "@inviteShareText": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "token": {
+        "type": "String"
+      }
+    }
+  },
+  "revokeInvite": "停用這個連結",
+  "revokeInviteTitle": "停用邀請連結？",
+  "revokeInviteMessage": "已經加入的成員不受影響；還沒加入的人就不能再用這個連結。",
+  "joinTitle": "加入日曆本",
+  "joinSubtitle": "貼上家人朋友傳給你的邀請碼，或整段邀請訊息也可以。",
+  "joinHint": "64 碼的邀請碼",
+  "joinInvalidCode": "找不到邀請碼，請確認有完整貼上。",
+  "joinSuccess": "已加入",
+  "joinAlready": "你已經是這本日曆的成員",
+  "joinFull": "這本日曆的成員已滿",
+  "joinExpired": "邀請連結已過期、被停用或次數用完，請對方重新產生。",
+  "holidaysSubtitle": "依行政院人事行政總處公告的辦公日曆表，國定假日與補假會自動顯示在每本日曆上。",
+  "packTaiwan": "台灣",
+  "packJapan": "日本歲時記",
+  "packSolarTerms": "二十四節氣",
+  "packComingSoon": "其他節日包之後推出",
+  "q1": "一月 – 三月",
+  "q2": "四月 – 六月",
+  "q3": "七月 – 九月",
+  "q4": "十月 – 十二月",
+  "holidayCount": "{count} 個節日",
+  "@holidayCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "holidaysEmpty": "{year} 年的假日資料還沒公告",
+  "@holidaysEmpty": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "holidaysSource": "資料來源：行政院人事行政總處政府行政機關辦公日曆表。民間企業放假依勞動部規定。",
+  "dayOff": "放假",
+  "prevYear": "前一年",
+  "nextYear": "下一年"
 }
