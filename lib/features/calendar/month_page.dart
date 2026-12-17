@@ -105,7 +105,11 @@ class MonthPage extends ConsumerWidget {
         content: TextField(controller: title, autofocus: true, decoration: InputDecoration(labelText: l.eventTitle)),
         actions: [
           TextButton(onPressed: () => Navigator.pop(c, false), child: Text(l.cancel)),
-          FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(l.save)),
+          FilledButton(
+            style: FilledButton.styleFrom(minimumSize: const Size(88, 40)),
+            onPressed: () => Navigator.pop(c, true),
+            child: Text(l.save),
+          ),
         ],
       ),
     );

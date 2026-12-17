@@ -55,6 +55,11 @@ abstract final class WashiTheme {
         elevation: 0,
         scrolledUnderElevation: 0,
       ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      ),
       dividerTheme: const DividerThemeData(color: Washi.rule, thickness: 1, space: 1),
       floatingActionButtonTheme: const FloatingActionButtonThemeData(
         backgroundColor: Washi.aizome,
