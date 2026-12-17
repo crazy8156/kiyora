@@ -31,7 +31,7 @@ cd kiyora
 # 產生平台資料夾（Windows 做 Android 與網頁；iOS 回 Mac 再加），產生後 commit
 flutter create --org app.kiyora --platforms android,web .
 
-# 連線設定：複製後填入 publishable key
+# 連線設定（publishable key 本來就公開給 App 用，範本已填好）
 copy dart_defines.example.json dart_defines.json
 
 flutter pub get
